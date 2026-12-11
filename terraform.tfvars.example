@@ -1,0 +1,6 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "eastus2"
+alert_email     = "you@example.com"
+
+# Optional: also send alerts to an HTTPS webhook (for example a home-lab n8n workflow).
+# alert_webhook_url = "https://n8n.example.com/webhook/azure-security-alerts"
