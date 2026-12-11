@@ -71,3 +71,9 @@ variable "enable_budget" {
   type        = bool
   default     = true
 }
+
+variable "enable_homelab_reader" {
+  description = "Create a read-only identity a home-lab poller (n8n) uses to pull fired alerts, with no inbound exposure."
+  type        = bool
+  default     = false
+}

@@ -58,3 +58,11 @@ module "cost_guardrails" {
   alert_email     = var.alert_email
   action_group_id = module.security_alerts.action_group_id
 }
+
+module "homelab_reader" {
+  source = "./modules/homelab-reader"
+  count  = var.enable_homelab_reader ? 1 : 0
+
+  prefix          = var.prefix
+  subscription_id = data.azurerm_subscription.current.id
+}

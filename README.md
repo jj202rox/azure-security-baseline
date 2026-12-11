@@ -31,6 +31,15 @@ Terraform security baseline for a single Azure subscription, deployed on a free 
 | CKV_AZURE_20 | A security contact phone number would put personal data in a public repo. Email is configured. |
 | Bootstrap storage: CKV_AZURE_33, 59, 206; CKV2_AZURE_1, 21, 33, 40, 41 | Lab-scale trade-offs. No private endpoint (costs money), LRS, Microsoft-managed keys. Shared keys and SAS are disabled. |
 
+## Home-lab alert delivery (optional, pull-only)
+
+Set `enable_homelab_reader = true` to create an Entra ID app (`modules/homelab-reader`) with **Monitoring Reader** on the subscription and nothing else. An n8n workflow in my home lab polls the Alerts Management API once a minute, fetches the detail of each new fired alert (caller, operation, source IP) and sends it to a local-LLM triage workflow with human approval in Discord.
+
+- **Nothing in the home lab is exposed to the internet.** The home lab calls out; Azure never calls in.
+- **The client secret is created outside Terraform**, so it never lands in state. It goes straight into n8n's encrypted credential store and expires with the trial.
+- **Free.** Entra app registrations, role assignments and Alerts Management reads cost nothing.
+- **Tested.** A test NSG rule allowing RDP from anywhere reached the home-lab triage about 9 minutes later: Azure's alert delay plus one poll. The poller's own role assignment was flagged too.
+
 ## What I learned deploying it
 
 - **azurerm v5 doesn't register resource providers automatically.** A new subscription has almost none registered, so the first apply failed with `MissingSubscriptionRegistration`. Register them once, for free (see Usage).
